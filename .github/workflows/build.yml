@@ -54,7 +54,10 @@ jobs:
             container_engine: podman
             repo_type: base
             # Previous release
-            repo2docker_version: 2026.04.0
+            # Except previous release doesn't work as podman on CI listens on ::1
+            # https://github.com/jupyterhub/repo2docker/pull/1581
+            # so for now use a workign release
+            repo2docker_version: 2026.12.0
 
     steps:
       - name: Checkout repo
