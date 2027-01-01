@@ -1,4 +1,4 @@
 build==1.6.1
-jupyter-repo2docker==2026.4.0
+jupyter-repo2docker==2026.12.0
 pytest==9.2.0
-pyyaml==6.0.4
+pyyaml==6.0.5
