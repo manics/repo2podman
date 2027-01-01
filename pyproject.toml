@@ -35,6 +35,9 @@ podman = "repo2podman.podman:PodmanEngine"
 requires = ["setuptools>=64", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
+[tool.pytest]
+addopts = ["--color=yes"]
+
 [tool.setuptools]
 include-package-data = true
 

@@ -6,18 +6,18 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - uses: j178/prek-action@v3.1.3
 
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       # Do not cancel all jobs if one fails
       fail-fast: false
       matrix:
-        python_version: ["3.11"]
+        python_version: ["3.15"]
         container_engine:
           - podman
         repo2docker_version:
@@ -38,23 +38,26 @@ jobs:
           - unit
           - venv/default
         include:
-          - python_version: "3.13"
+          - python_version: "3.14"
             container_engine: docker
             repo_type: base
-          - python_version: "3.13"
+          - python_version: "3.14"
             container_engine: docker
-            repo_type: venv/default
-          - python_version: "3.13"
-            container_engine: nerdctl
-            repo_type: base
-          - python_version: "3.13"
-            container_engine: nerdctl
             repo_type: venv/default
           - python_version: "3.14"
+            container_engine: nerdctl
+            repo_type: base
+          - python_version: "3.14"
+            container_engine: nerdctl
+            repo_type: venv/default
+          - python_version: "3.13"
             container_engine: podman
             repo_type: base
-            # 2025-05-12
-            repo2docker_version: e795060aec3555a6203ed79c3676765fb3f3b850
+            # Previous release
+            # Except previous release doesn't work as podman on CI listens on ::1
+            # https://github.com/jupyterhub/repo2docker/pull/1581
+            # so for now use a workign release
+            repo2docker_version: 2026.12.0
 
     steps:
       - name: Checkout repo
@@ -140,7 +143,7 @@ jobs:
       # Only publish if other jobs passed
       - lint
       - test
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -160,7 +163,7 @@ jobs:
       # Only publish if other jobs passed
       - lint
       - test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       REGISTRY: ghcr.io
       IMAGE_NAME: ${{ github.repository }}
@@ -212,7 +215,7 @@ jobs:
   status_all:
     name: Status matrix Test
     if: always()
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     needs:
       - lint
       - test
